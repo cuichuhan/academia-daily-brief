@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学术日报 · 2026-12-24</title>
+<style>
+  :root{
+    --bg:#F4F2EC;
+    --surface:#FFFFFF;
+    --surface-2:#ECE9E1;
+    --border:#DEDACF;
+    --ink:#1E2126;
+    --ink-muted:#5B5F66;
+    --ink-faint:#8A8D93;
+    --accent:#35507A;
+    --accent-ink:#FFFFFF;
+    --good:#2E7D46;
+    --good-bg:#E4F1E7;
+    --warn:#A6720E;
+    --warn-bg:#F5ECD8;
+    --none:#75787E;
+    --none-bg:#EAE8E2;
+    --shadow:0 1px 2px rgba(30,33,38,.06),0 4px 14px rgba(30,33,38,.05);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Hoefler Text",Georgia,serif;
+    --sans:Optima,Candara,"Noto Sans SC","Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14171B;
+      --surface:#1C2027;
+      --surface-2:#20242C;
+      --border:#2E323B;
+      --ink:#E9E8E3;
+      --ink-muted:#A4A9B1;
+      --ink-faint:#767B84;
+      --accent:#8CA3CC;
+      --accent-ink:#0F141C;
+      --good:#7FD09B;
+      --good-bg:#1C2E22;
+      --warn:#E7BB5C;
+      --warn-bg:#332A16;
+      --none:#8A8F97;
+      --none-bg:#22252B;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 20px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#14171B;--surface:#1C2027;--surface-2:#20242C;--border:#2E323B;
+    --ink:#E9E8E3;--ink-muted:#A4A9B1;--ink-faint:#767B84;
+    --accent:#8CA3CC;--accent-ink:#0F141C;
+    --good:#7FD09B;--good-bg:#1C2E22;--warn:#E7BB5C;--warn-bg:#332A16;--none:#8A8F97;--none-bg:#22252B;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 20px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --bg:#F4F2EC;--surface:#FFFFFF;--surface-2:#ECE9E1;--border:#DEDACF;
+    --ink:#1E2126;--ink-muted:#5B5F66;--ink-faint:#8A8D93;
+    --accent:#35507A;--accent-ink:#FFFFFF;
+    --good:#2E7D46;--good-bg:#E4F1E7;--warn:#A6720E;--warn-bg:#F5ECD8;--none:#75787E;--none-bg:#EAE8E2;
+    --shadow:0 1px 2px rgba(30,33,38,.06),0 4px 14px rgba(30,33,38,.05);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px 80px;}
+
+  header.masthead{
+    border-bottom:3px double var(--border);
+    padding:36px 0 20px;
+    margin-bottom:8px;
+  }
+  .kicker{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  h1.title{
+    font-family:var(--serif);
+    font-size:44px;
+    font-weight:600;
+    margin:6px 0 4px;
+    text-wrap:balance;
+    letter-spacing:-.01em;
+  }
+  .subtitle{
+    color:var(--ink-muted);
+    font-size:15px;
+    margin:0;
+  }
+  .subtitle .divider{margin:0 8px;color:var(--ink-faint);}
+
+  .notice{
+    background:var(--warn-bg);
+    border:1px solid var(--warn);
+    border-radius:10px;
+    padding:14px 18px;
+    margin:18px 0 0;
+    font-size:14px;
+    color:var(--ink);
+  }
+  .notice b{color:var(--warn);}
+
+  .notice.highlight{
+    background:var(--good-bg);
+    border:1px solid var(--good);
+    margin-top:12px;
+  }
+  .notice.highlight b{color:var(--good);}
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    margin:28px 0 36px;
+  }
+  .stat{
+    background:var(--surface);
+    padding:16px 14px;
+  }
+  .stat .n{
+    font-family:var(--mono);
+    font-variant-numeric:tabular-nums;
+    font-size:26px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .stat .n small{font-size:14px;color:var(--ink-faint);font-weight:500;}
+  .stat .label{font-size:12.5px;color:var(--ink-muted);margin-top:2px;}
+  @media (max-width:640px){ .stats{grid-template-columns:repeat(2,1fr);} }
+
+  nav.toc{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 10px;
+    padding:10px 14px;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    margin-bottom:44px;
+    font-size:13.5px;
+  }
+  nav.toc a{color:var(--ink-muted);text-decoration:none;padding:2px 4px;border-bottom:1px solid transparent;}
+  nav.toc a:hover{color:var(--accent);border-color:var(--accent);}
+  nav.toc .sep{color:var(--border);}
+
+  section{margin-bottom:56px;scroll-margin-top:16px;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+    border-bottom:1px solid var(--border);
+    padding-bottom:10px;
+    margin-bottom:18px;
+  }
+  h2.section-title{
+    font-family:var(--serif);
+    font-size:26px;
+    font-weight:600;
+    margin:0;
+  }
+  .section-note{font-size:13px;color:var(--ink-faint);text-align:right;max-width:260px;}
+  h3.discipline{
+    font-family:var(--sans);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:26px 0 10px;
+  }
+  h3.discipline .count{color:var(--ink-faint);font-weight:500;text-transform:none;letter-spacing:0;}
+
+  p.lede{color:var(--ink-muted);font-size:15px;max-width:66ch;}
+
+  details.journal{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    margin-bottom:10px;
+    box-shadow:var(--shadow);
+  }
+  details.journal + details.journal{margin-top:10px;}
+  details.journal summary{
+    list-style:none;
+    cursor:pointer;
+    padding:13px 16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    font-size:15px;
+  }
+  details.journal summary::-webkit-details-marker{display:none;}
+  summary .j-name{font-weight:600;}
+  summary .j-name .abbr{color:var(--ink-faint);font-weight:500;font-size:13px;margin-left:4px;}
+  summary .j-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  summary .chevron{
+    color:var(--ink-faint);
+    transition:transform .15s ease;
+    font-size:11px;
+  }
+  details[open] summary .chevron{transform:rotate(90deg);}
+
+  .pill{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.02em;
+    padding:3px 9px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .pill-found{background:var(--good-bg);color:var(--good);}
+  .pill-partial{background:var(--warn-bg);color:var(--warn);}
+  .pill-none{background:var(--none-bg);color:var(--none);}
+
+  .j-body{padding:0 16px 16px;border-top:1px solid var(--border);}
+  .paper{padding:16px 0;}
+  .paper + .paper{border-top:1px dashed var(--border);}
+  .paper h4{
+    font-family:var(--serif);
+    font-size:17px;
+    font-weight:600;
+    margin:0 0 6px;
+    text-wrap:balance;
+  }
+  .byline{font-size:13px;color:var(--ink-muted);margin:0 0 10px;}
+  .byline .date{font-family:var(--mono);color:var(--ink-faint);}
+  dl.facts{margin:0 0 10px;font-size:13.5px;}
+  dl.facts > div{display:grid;grid-template-columns:64px 1fr;gap:2px 12px;}
+  dl.facts > div + div{margin-top:5px;}
+  dl.facts dt{color:var(--ink-faint);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding-top:1px;}
+  dl.facts dd{margin:0;color:var(--ink);}
+  a.src{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    font-size:12.5px;
+    font-family:var(--mono);
+    color:var(--accent);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+  }
+  a.src:hover{border-color:var(--accent);}
+  .note-inline{font-size:12.5px;color:var(--ink-faint);font-style:italic;margin:4px 0 0;}
+
+  ul.newslist{list-style:none;margin:0;padding:0;}
+  ul.newslist li{
+    padding:11px 0;
+    border-top:1px solid var(--border);
+    font-size:14px;
+  }
+  ul.newslist li:first-child{border-top:none;}
+  ul.newslist .h-title{font-weight:600;}
+  ul.newslist .h-meta{color:var(--ink-faint);font-size:12.5px;margin-left:6px;font-family:var(--mono);}
+  ul.newslist a{color:var(--accent);text-decoration:none;font-size:12.5px;font-family:var(--mono);margin-left:8px;}
+
+  .tier{margin-bottom:26px;}
+  .tier-label{
+    display:flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.03em;color:var(--ink-muted);
+    margin-bottom:10px;
+  }
+  .tier-label .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .scholar{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:8px;
+  }
+  .scholar-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .scholar-name{font-weight:700;font-size:14.5px;}
+  .scholar-org{color:var(--ink-faint);font-size:12.5px;font-weight:400;}
+  .scholar-date{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);white-space:nowrap;}
+  .scholar p{font-size:13.5px;margin:6px 0 4px;color:var(--ink);}
+  .scholar a{font-family:var(--mono);font-size:12px;color:var(--accent);text-decoration:none;}
+
+  .sources-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  @media (max-width:640px){.sources-grid{grid-template-columns:1fr;}}
+  .source-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    padding:14px 16px;
+  }
+  .source-card h4{margin:0 0 4px;font-size:14.5px;font-family:var(--serif);}
+  .source-card p{margin:0;font-size:13px;color:var(--ink-muted);}
+
+  .callout{
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:6px;
+    padding:16px 18px;
+    font-size:13.5px;
+    color:var(--ink-muted);
+  }
+  .callout h4{margin:0 0 8px;color:var(--ink);font-size:14px;}
+  .callout ul{margin:0;padding-left:18px;}
+  .callout li{margin-bottom:6px;}
+
+  footer{
+    border-top:1px solid var(--border);
+    padding-top:18px;
+    font-size:12px;
+    color:var(--ink-faint);
+    font-family:var(--mono);
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">学术情报 · Daily Research Brief</div>
+    <h1 class="title">学术日报 · 2026-12-24</h1>
+    <p class="subtitle">覆盖窗口 2026年12月23日 至 12月24日<span class="divider">·</span>金融F4 &amp; UTD24顶刊 &amp; 经济学五大顶刊 &amp; 学者动态</p>
+    <div class="notice"><b>头条：</b>经Crossref逐刊核查（JF/RFS/QJE/M&amp;SOM继续用期刊专属ISSN端点，其余用<code>filter=container-title</code>精确匹配规避同名期刊），<b>29本监测期刊中有4本出现新增，合计4篇新文章</b>：<b>Journal of Finance</b>（0DTE期权定价新方法）、<b>Strategic Management Journal</b>（利益相关者导向与被收购概率）、<b>Journal of Consumer Research</b>（自主产品昵称策略）、<b>Management Science</b>（"学习的错觉"）各1篇。金融F4中JFE、RFS，经济学五大顶刊AER、JPE、Econometrica、ReStud本窗口均无新增；JFQA、QJE在本轮核查中发现此前报告遗漏的12-22记录（均早于本窗口，已订正基线，详见"数据说明与局限"）。</div>
+    <div class="notice highlight"><b>今日概况：</b>学者动态方面<b>2人确认窗口内有新公开动态</b>：<b>Tyler Cowen</b>延续高频更新，12-23至12-24连发多篇博文，含《The market is pricing AI for drug discovery》《Wednesday assorted links》《Conduct in U.S. Labor Markets》《Economic Development and the Production of Eminent Individuals》；<b>Paul Krugman</b>原定自12-22起休刊至2027年元旦，但12-23罕见"破戒"发布《The Chips Have Hit the Fan》，评国会《出口管制现代化法案》（Export Controls Modernization Act）限制对华芯片出口。其余学者本轮均未查到落在窗口内的新公开动态：13人日期早于窗口或内容未能完全核实（含Justin Wolfers新查到12-21《Happy Gravy Day》、Jeremy Siegel最新一期日期按WisdomTree官网订正为12-21），<b>Ivo Welch</b>个人博客域名本轮核查已变为域名停放页面（值得留意但非新内容），4人仍未查到任何可确认内容。<b>其他信息源方面</b>：HBS Working Knowledge、Wharton Knowledge、Stanford GSB Insights、CFA Institute Enterprising Investor、RePEc NEP-FMK均无新增；<b>arXiv q-fin出现12-24（周四）新批次，15篇</b>，代表作包括《Loss-Versus-Rebalancing for Proprietary AMMs》《DeepCreditBench: A Benchmark for Corporate Credit Risk Assessment》《The Missing First Rung: Young Workers in AI-Exposed Occupations》。<b>会议/征稿：</b>距AFA/ASSA年会开幕已缩短至<b>10天</b>，其余6个会议日程均无变化。</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="n">4</div><div class="label">窗口内新增研究论文数</div></div>
+    <div class="stat"><div class="n">4<small>/29</small></div><div class="label">本次出现新增论文的期刊</div></div>
+    <div class="stat"><div class="n">2<small>/20</small></div><div class="label">学者动态确认新发声</div></div>
+    <div class="stat"><div class="n">10<small>天</small></div><div class="label">距AFA/ASSA年会开幕</div></div>
+  </div>
+
+  <nav class="toc">
+    <a href="#f4">金融F4</a><span class="sep">/</span>
+    <a href="#other-utd24">其他UTD24顶刊</a><span class="sep">/</span>
+    <a href="#econ">经济学五大顶刊</a><span class="sep">/</span>
+    <a href="#scholars">学者动态</a><span class="sep">/</span>
+    <a href="#conferences">会议·征稿·热点</a><span class="sep">/</span>
+    <a href="#sources">其他信息源</a><span class="sep">/</span>
+    <a href="#methodology">数据说明与局限</a>
+  </nav>
+
+  <!-- ================= FINANCE F4 ================= -->
+  <section id="f4">
+    <div class="section-head">
+      <h2 class="section-title">金融学 F4</h2>
+      <div class="section-note">Journal of Finance · JFE · RFS · JFQA</div>
+    </div>
+    <p class="lede">JF、RFS继续用期刊专属ISSN端点（<code>api.crossref.org/journals/&lt;ISSN&gt;/works</code>）核查，避开同名期刊或旧索引干扰。<b>本窗口（12-23至12-24）JF新增1篇，JFE、RFS、JFQA均无新增</b>。</p>
+
+    <details class="journal" open>
+      <summary>
+        <span class="j-name">Journal of Finance <span class="abbr">JF</span></span>
+        <span class="j-right"><span class="pill pill-found">新增1篇</span><span class="chevron">▶</span></span>
+      </summary>
+      <div class="j-body">
+        <div class="paper">
+          <h4>0DTE Option Pricing</h4>
+          <p class="byline">Federico M. Bandi（Johns Hopkins University, Carey Business School）、Nicola Fusari（Johns Hopkins University, Carey Business School）、Roberto Renò（ESSEC Business School）<span class="date"> · created 2026-12-24</span></p>
+          <dl class="facts">
+            <div><dt>方法</dt><dd>基于对数收益特征函数的Edgeworth型展开，提出一种"局部时间"期权定价方法，专门针对零日到期（0DTE）等超短期限期权设计，并与现有前沿基准模型进行对比检验。</dd></div>
+            <div><dt>数据</dt><dd>摘要未明确具体标的资产与数据来源，推测涉及0DTE期权市场数据（如标普500指数期权），未能确认具体数据集细节，如实标注。</dd></div>
+            <div><dt>结论</dt><dd>该方法相较现有基准在0DTE期权定价与对冲精度上有显著提升，并发现存在近乎即时的短期限可预测性，体现为模型所估计的风险溢价。</dd></div>
+          </dl>
+          <a class="src" href="https://doi.org/10.1111/jofi.70112">DOI:10.1111/jofi.70112 ↗</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="journal">
+      <summary>
+        <span class="j-name">Journal of Financial Economics <span class="abbr">JFE</span></span>
+        <span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span>
+      </summary>
+      <div class="j-body"><p class="note-inline">最新created记录仍为2026-12-22（《Investor activism and the green transition》，Sebastian Gryglewicz、Simon Mayer、Erwan Morellec，已于此前报告中详细报告），本窗口无新增。</p></div>
+    </details>
+
+    <details class="journal">
+      <summary>
+        <span class="j-name">Review of Financial Studies <span class="abbr">RFS</span></span>
+        <span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span>
+      </summary>
+      <div class="j-body"><p class="note-inline">经ISSN端点（1465-7368）核查，最新created记录仍为2026-12-18（《Lending by Servicing: Monetary Policy Transmission through Shadow Banks》，Isha Agarwal、Malin Hu、Raluca A. Roman、Keling Zheng），本窗口无新增。</p></div>
+    </details>
+
+    <details class="journal">
+      <summary>
+        <span class="j-name">Journal of Financial and Quantitative Analysis <span class="abbr">JFQA</span></span>
+        <span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span>
+      </summary>
+      <div class="j-body"><p class="note-inline">最新created记录仍为2026-12-22（《Employee Health and Firm Performance》，Rettl/Schandlbauer/Trandafir，已于此前报告详细报告）。本轮另核查到同日稍早的《Investigating Instruments with Meta-Regressions》（Pancost、Schaller，DOI 10.1017/s0022109026103652，created 2026-12-22T05:55:51Z），系对此前报告基线的补充订正，二者均早于本窗口，本窗口无新增。</p></div>
+    </details>
+  </section>
+
+  <!-- ================= OTHER UTD24 ================= -->
+  <section id="other-utd24">
+    <div class="section-head">
+      <h2 class="section-title">其他 UTD24 顶刊（20本）</h2>
+      <div class="section-note">会计 · 管理 · 市场营销 · 信息系统 · 运营管理</div>
+    </div>
+    <p class="lede">逐一用Crossref<code>filter=container-title</code>精确匹配核查最新5-8条created记录（M&amp;SOM继续用ISSN端点1526-5498）。<b>本窗口（12-23至12-24）Strategic Management Journal、Journal of Consumer Research、Management Science各新增1篇</b>，其余17本期刊均无新增。</p>
+
+    <h3 class="discipline">会计 <span class="count">· 3本</span></h3>
+    <details class="journal">
+      <summary><span class="j-name">The Accounting Review <span class="abbr">TAR</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新created记录仍为2026-12-22（《Regulating Insider Trading Through Delay and Disclosure: Evidence from Rule 10b5-1 Reform》，Brochet/Henry/Huang/Jagolinzer/Rawson，已于此前报告详细报告），本窗口无新增。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Journal of Accounting and Economics <span class="abbr">JAE</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新created记录仍为2026-12-17（《Costly dissent and information transmission》，Davide Cianciaruso、Ilan Guttman、Iván Marinovic），本窗口无新增。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Journal of Accounting Research <span class="abbr">JAR</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新created记录仍为2026-12-17（《In the Room Where It Happens: A Field Study of Corporate Tax Lobbying》，Erik L. Beardsley等），本窗口无新增。</p></div>
+    </details>
+
+    <h3 class="discipline">管理 <span class="count">· 7本</span></h3>
+    <details class="journal">
+      <summary><span class="j-name">Academy of Management Journal <span class="abbr">AMJ</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新created记录仍为2026-12-16（《Innovation under Scrutiny: How Certifications Reorient Technological Search》），本窗口无新增。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Academy of Management Review <span class="abbr">AMR</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新研究论文仍为created 2026-11-20（《Organizational Goal Hierarchies in the Age of Artificial Intelligence...》），本窗口无新增研究论文。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Administrative Science Quarterly <span class="abbr">ASQ</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新created记录仍为2026-12-18（《Resonance Through Concealment: How Ethnicity Inferences Shape Entrepreneurs' Business-Naming Decisions》，David S. Lucas、Joel Gehman），本窗口无新增。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Journal of International Business Studies <span class="abbr">JIBS</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新created记录仍为2026-12-15（《Why Did Some MNCs Recall Expatriates during the COVID-19 Crisis While Others Did Not?》），本窗口无新增。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Journal of Management <span class="abbr">JOM</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新记录仍为created 2026-12-13（《Coactive Constructive Resistance: Women's Collective Agency...》），本窗口无新增。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Organization Science</span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新created记录仍为2026-12-18（3篇，均已于此前报告中详细报告），本窗口无更晚新增。</p></div>
+    </details>
+    <details class="journal" open>
+      <summary><span class="j-name">Strategic Management Journal <span class="abbr">SMJ</span></span><span class="j-right"><span class="pill pill-found">新增1篇</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body">
+        <div class="paper">
+          <h4>Stakeholder orientation and the odds of being acquired</h4>
+          <p class="byline">Emanuele L. M. Bettinazzi（Università della Svizzera Italiana, Institute of Management and Organization）、Olga Hawn（University of North Carolina at Chapel Hill, Kenan-Flagler Business School）<span class="date"> · created 2026-12-23</span></p>
+          <dl class="facts">
+            <div><dt>方法</dt><dd>基于3,669家美国上市公司的纵向面板数据，检验企业利益相关者导向（stakeholder orientation）与被收购概率之间的关系，论证利益相关者相关资源因社会复杂性而难以被外部评估和并购后整合，从而降低企业被收购的可能性。</dd></div>
+            <div><dt>数据</dt><dd>3,669家美国上市公司的交易/收购方/目标公司层面纵向数据。</dd></div>
+            <div><dt>结论</dt><dd>利益相关者导向更强的企业被收购的概率显著更低；交易、收购方与目标公司三个层面的证据均与"评估难度"和"整合难度"的解释一致。</dd></div>
+          </dl>
+          <a class="src" href="https://doi.org/10.1002/smj.70166">DOI:10.1002/smj.70166 ↗</a>
+          <p class="note-inline">另核查到一条2026-12-20的《Issue Information》占位条目（DOI 10.1002/smj.2013.34.issue-8，实际对应2013年历史期号），属archival backfill异常，已排除，不计入新增。</p>
+        </div>
+      </div>
+    </details>
+
+    <h3 class="discipline">市场营销 <span class="count">· 4本</span></h3>
+    <details class="journal" open>
+      <summary><span class="j-name">Journal of Consumer Research <span class="abbr">JCR</span></span><span class="j-right"><span class="pill pill-found">新增1篇</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body">
+        <div class="paper">
+          <h4>Nicknaming Strategies for Autonomous Products</h4>
+          <p class="byline">Jenny Zimmermann（EDHEC Business School）、Emanuel de Bellis（University of St. Gallen）、Reto Hofstetter（University of St. Gallen）、Stefano Puntoni（University of Pennsylvania, Wharton School）<span class="date"> · created 2026-12-23</span></p>
+          <dl class="facts">
+            <div><dt>方法</dt><dd>七项实验，比较消费者自行创造/选择的昵称与企业指定昵称，对自主产品（如扫地机器人）态度的影响。</dd></div>
+            <div><dt>数据</dt><dd>七项受控实验数据。</dd></div>
+            <div><dt>结论</dt><dd>消费者自创/自选的昵称相较企业指定昵称能提升消费者对产品的感知控制感、改善态度；该效应在自主产品上强于传统产品，当昵称暗示高权力感时效应减弱。</dd></div>
+          </dl>
+          <a class="src" href="https://doi.org/10.1093/jcr/ucag045">DOI:10.1093/jcr/ucag045 ↗</a>
+        </div>
+      </div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Journal of Marketing <span class="abbr">JM</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新created条目仍为2026-12-9（《EXPRESS: What Matters in Content Management? Evidence from a Digital Subscription Market》），本窗口无新增。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Journal of Marketing Research <span class="abbr">JMR</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新created记录仍为2026-12-23（《EXPRESS: The Triumph of Diversity: The Benefits of Emotional Diversity in Online Reviews》，Chen/Cai/Chen/Wang/Wu，已于此前报告详细报告），本窗口无更晚新增。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Marketing Science</span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新记录仍为created 2026-12-17（《Retailer Price Competition and Assortment Differentiation: Evidence from Entry Lotteries》），本窗口无新增。</p></div>
+    </details>
+
+    <h3 class="discipline">信息系统 <span class="count">· 2本</span></h3>
+    <details class="journal">
+      <summary><span class="j-name">Information Systems Research <span class="abbr">ISR</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新created记录仍为2026-12-18（《AI Outsourcing under Free-Riding: Data, Talent, and Computing Resources》）。本轮另查到12-24的《Editorial Board》《Research Spotlights》两条非研究性前置条目，已排除，本窗口无新增研究论文。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">MIS Quarterly</span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新研究论文仍为created 2026-10-28《Bots With Empathy: Reactance Against Emotion-Aware AI Agents In Customer Service》，本窗口无新增。</p></div>
+    </details>
+
+    <h3 class="discipline">运营管理 <span class="count">· 4本</span></h3>
+    <details class="journal">
+      <summary><span class="j-name">Journal of Operations Management</span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新记录仍为created 2026-12-02《From Disruption to Operational Efficiency: The Impact of Mobile Boarding Pass Adoption on Airline On-Time Performance》，本窗口无新增。</p></div>
+    </details>
+    <details class="journal" open>
+      <summary><span class="j-name">Management Science</span><span class="j-right"><span class="pill pill-found">新增1篇</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body">
+        <div class="paper">
+          <h4>Mistaking Progress for Understanding: Exogenous Trends and the Illusion of Learning</h4>
+          <p class="byline">Quentin André（University of Colorado Boulder, Leeds School of Business）、Bart De Langhe（KU Leuven / Vlerick Business School）<span class="date"> · created 2026-12-23</span></p>
+          <dl class="facts">
+            <div><dt>方法</dt><dd>通过模型构建与多项实验，考察外生的正向结果趋势如何经由决策者的选择性测试产生"学习的错觉"（illusion of learning）。</dd></div>
+            <div><dt>数据</dt><dd>多组受控实验数据。</dd></div>
+            <div><dt>结论</dt><dd>即便存在准确激励、无成本探索机会与警示提示，决策者仍会因正向外生趋势误判线索具有预测力；选择正向测试会强化该错觉，选择负向测试则会减弱它。</dd></div>
+          </dl>
+          <a class="src" href="https://doi.org/10.1287/mnsc.2023.03419">DOI:10.1287/mnsc.2023.03419 ↗</a>
+          <p class="note-inline">本窗口前（created 2026-12-21）已有3篇新文章在此前报告中详细报告，此为本周期内第4篇。</p>
+        </div>
+      </div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Manufacturing &amp; Service Operations Management <span class="abbr">M&amp;SOM</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">经ISSN端点（1526-5498）核查，最新created记录仍为2026-12-21（《RCS Approximations for Assortment Optimization with Sequential Consumer Behavior》，Pin Gao等），本窗口无更晚新增。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Operations Research</span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新记录仍为created 2026-12-16（《Socially Responsible Pricing》，Hongqiao Chen、Ming Hu、Jing Peng），本窗口无新增。</p></div>
+    </details>
+  </section>
+
+  <!-- ================= ECONOMICS TOP 5 ================= -->
+  <section id="econ">
+    <div class="section-head">
+      <h2 class="section-title">经济学五大顶刊</h2>
+      <div class="section-note">AER · QJE · JPE · Econometrica · ReStud</div>
+    </div>
+    <p class="lede">五刊经Crossref核查最新5-8条created记录；QJE继续用ISSN端点（1531-4650）以规避同名期刊干扰。<b>本窗口（12-23至12-24）AER、QJE、JPE、Econometrica、ReStud均无新增</b>；QJE在核查中发现此前报告遗漏的12-22记录，已订正基线。</p>
+
+    <details class="journal">
+      <summary><span class="j-name">American Economic Review <span class="abbr">AER</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新created时间仍为2026-12-01（当月刊整批次deposit），本窗口无新增。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Quarterly Journal of Economics <span class="abbr">QJE</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">经ISSN端点核查，最新created记录现为2026-12-22（2篇：《How Tariffs Affect Trade Deficits》Iván Werning、Arnaud Costinot；《Why Are We Conscious? A Social Scientific Explanation》Chris Bidner、Patrick Francois），系对此前报告基线（12-10）的补充订正，二者均早于本窗口，本窗口无新增。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Journal of Political Economy <span class="abbr">JPE</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新created记录仍为2026-12-16（3篇：《Pocketbook Politics》《College Application Mistakes...》《Breaking the Spiral of Silence》），本窗口无新增。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Econometrica</span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新批次仍为2026-11-19（Vol.94 Iss.6整批created），本窗口无新增，继续是9本核心刊中"静默期"最长的一本。</p></div>
+    </details>
+    <details class="journal">
+      <summary><span class="j-name">Review of Economic Studies <span class="abbr">ReStud</span></span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body"><p class="note-inline">最新created记录仍为2026-12-22（《Precautionary Mismatch》，Jincheng (Eric) Huang、Xincheng Qiu，已于此前报告详细报告）。本轮另核查到同批次的《Inflation and Real Activity over the Business Cycle》（Bianchi/Nicoló/Song，created 2026-12-22T13:57:36Z），均早于本窗口，本窗口无新增。</p></div>
+    </details>
+  </section>
+
+  <!-- ================= SCHOLARS ================= -->
+  <section id="scholars">
+    <div class="section-head">
+      <h2 class="section-title">学者动态</h2>
+      <div class="section-note">20位学者 · 覆盖2026-12-23至12-24 · 尽力搜索，非LinkedIn API</div>
+    </div>
+    <p class="lede">继续采用"WebSearch为主、WebFetch核实发布日期"的分层核查法，对部分学者直接核实其个人博客/专栏归档页。<b>2人确认窗口内有新公开动态</b>：Tyler Cowen、Paul Krugman。</p>
+
+    <div class="tier">
+      <div class="tier-label"><span class="dot" style="background:var(--good)"></span>本次确认窗口内有新公开动态（2人）</div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Tyler Cowen <span class="scholar-org">George Mason / Mercatus Center</span></span><span class="scholar-date">12/23-24</span></div>
+        <p>marginalrevolution.com经直接核实归档页，延续高频更新：12-23发布《The market is pricing AI for drug discovery》（2:54pm）、《Wednesday assorted links》（11:48am）；12-24凌晨新发《Conduct in U.S. Labor Markets》（1:00am）、《Economic Development and the Production of Eminent Individuals》（2:08am）。均晚于此前报告的基线（12-23凌晨3:02《Australia fact of the day》）。</p>
+        <a href="https://marginalrevolution.com/">查看博客 ↗</a>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Paul Krugman <span class="scholar-org">CUNY</span></span><span class="scholar-date">12/23</span></div>
+        <p>经直接核实Substack归档页，12-23发布《The Chips Have Hit the Fan》，评国会通过的《出口管制现代化法案》（Export Controls Modernization Act）对华芯片出口限制。文中明确提到自己"原本宣布休假，但说过如遇重大事件可能破戒发文"，故此文系对12-22《Holiday Hiatus》休刊声明的主动例外。</p>
+        <a href="https://paulkrugman.substack.com/p/the-chips-have-hit-the-fan">查看专栏 ↗</a>
+      </div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-label"><span class="dot" style="background:var(--warn)"></span>查到动态但日期落在窗口前，或内容未能完全核实（14人）</div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Jeremy Siegel <span class="scholar-org">Wharton</span></span><span class="scholar-date">12/21</span></div>
+        <p>WisdomTree"Weekly Siegel Commentary"最新一期为《Stocks Find Their Footing》，官网页面本身标注日期为12-21（此前报告曾记录为12-22，本轮按官网日期订正），未查到窗口内（12-23至12-24）新一期。</p>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Justin Wolfers <span class="scholar-org">University of Michigan</span></span><span class="scholar-date">12/21</span></div>
+        <p>Platypus Economics通讯查到更晚一期《Happy Gravy Day》（12-21），晚于此前报告记录的12-20基线，但仍早于本窗口，未查到12-22至12-24新一期。</p>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Luigi Zingales <span class="scholar-org">Chicago Booth</span></span><span class="scholar-date">12/17</span></div>
+        <p>Capitalisn't播客最新一期仍为12-17《Is There an AI Bubble?》（对谈Ed Zitron），未查到窗口内新一期。</p>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Daron Acemoglu <span class="scholar-org">MIT</span></span><span class="scholar-date">12/17</span></div>
+        <p>马德里Rafael del Pino基金会的主旨演讲（12-17）仍为最新可确认活动，未查到窗口内新的独立活动。</p>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Ivo Welch <span class="scholar-org">UCLA Anderson / Brown</span></span><span class="scholar-date">不确定</span></div>
+        <p>本轮核查发现其个人博客ivo-welch.org/blog/已变为Namecheap域名停放页面，疑似域名过期未续费，此前最新一篇真实博文仍停留在2026年3月，本身不构成窗口内新内容，但域名状态变化值得留意。</p>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Raghuram Rajan <span class="scholar-org">Chicago Booth</span></span><span class="scholar-date">~12/06</span></div>
+        <p>本轮再次查到"AI寡头垄断"信号（~12-22聚合站转载），经核实内容仍与其2026年3月Project Syndicate/Chicago Booth Review旧文一致，系旧文再次被重新索引，非窗口内新发声，已排除；Outlook Business访谈（12-06）仍为最新确认日期。</p>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Kenneth French <span class="scholar-org">Dartmouth Tuck</span></span><span class="scholar-date">12/07</span></div>
+        <p>Dartmouth官网新闻稿（12-07，入选Clarivate 2026高被引学者）仍为最新，未查到窗口内新动态。</p>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">John Cochrane <span class="scholar-org">Hoover Institution / Stanford</span></span><span class="scholar-date">~12/03</span></div>
+        <p>经核实The Grumpy Economist博客及johnhcochrane.com，最新独立博文/撰文仍为12月初（IMF F&amp;D撰文《When Debt Meets Inflation》12-03），未查到窗口内新贴文；本轮未遇到此前提示的LinkedIn同名人物混淆问题。</p>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Andrew Lo <span class="scholar-org">MIT Sloan</span></span><span class="scholar-date">11/30</span></div>
+        <p>Harvard Data Science Review播客节目《Co-Evolving With AI: A Cautionary Evolutionary Tale》（11-30）仍为最新可确认内容，未查到窗口内新发声。</p>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Aswath Damodaran <span class="scholar-org">NYU Stern</span></span><span class="scholar-date">12/04</span></div>
+        <p>经核实博客musings on markets，最新一篇仍为12-04（《The Value of Human Frailty: Nvidia's Jensen Huang Test!》），不同镜像站对该文日期标注存在轻微不一致（11-19/12-04/12-10），但均早于本窗口，未查到窗口内新文章。</p>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Nouriel Roubini <span class="scholar-org">NYU Stern</span></span><span class="scholar-date">12/14</span></div>
+        <p>Project Syndicate专栏《Will AI Vindicate Karl Marx?》（12-14）仍为最新，未查到窗口内新文章。</p>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Cliff Asness <span class="scholar-org">AQR</span></span><span class="scholar-date">~12/08</span></div>
+        <p>12-08"In the Money with Amber Kanwar"访谈仍为最新可确认公开发声，未查到窗口内新动态。</p>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Campbell Harvey <span class="scholar-org">Duke Fuqua</span></span><span class="scholar-date">12/02-03</span></div>
+        <p>本轮核实其LinkedIn最新两条发帖日期分别为12-02（课堂谈巴菲特投资启示）与12-03（特斯拉/SpaceX合并传闻评论），较此前报告的"~12-03"更精确，但仍未查到窗口内新动态。</p>
+      </div>
+      <div class="scholar">
+        <div class="scholar-head"><span class="scholar-name">Robert Shiller <span class="scholar-org">Yale</span></span><span class="scholar-date">不确定</span></div>
+        <p>12-22一篇讨论"非理性繁荣"与AI市场投机的第三方评论文章引用了Shiller的观点，但并非其本人撰写或发声，不计入；未查到其Project Syndicate"Finance in the 21st Century"专栏或NYT"Economic View"专栏在窗口内的新文章，仍无法确认具体最新日期。</p>
+      </div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-label"><span class="dot" style="background:var(--none)"></span>本轮未查到可确定日期落在窗口内的内容（4人）</div>
+      <div class="scholar">
+        <p style="margin:0;">
+        <b>Lubos Pastor</b>（Chicago Booth，仅查到项目简介列表）、<b>Stefan Nagel</b>（Chicago Booth，仅查到NYU Stern 12-02讲座预告及旧SSRN论文，非本人公开发声）、<b>Emi Nakamura</b>（UC Berkeley，仅查到标准简介页）、<b>Jón Steinsson</b>（UC Berkeley，仅查到课程安排信息）本轮均未检索到可确定日期落在窗口内的公开内容。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONFERENCES / CFP / HOT TOPICS ================= -->
+  <section id="conferences">
+    <div class="section-head">
+      <h2 class="section-title">会议 · 征稿 · 研究热点</h2>
+      <div class="section-note">AFA / WFA / EFA / NBER SI / SFS Cavalcade / AEA / FMA</div>
+    </div>
+    <p class="lede">7个会议核心日程均无实质变化，仅日期倒计时随当前日期推进。此前记录的三项NBER CFP均已过期关闭，本轮未发现新CFP。</p>
+
+    <h3 class="discipline">主要会议动态</h3>
+    <div class="sources-grid">
+      <div class="source-card">
+        <h4>AFA 年会 <span class="pill pill-partial">无变化</span></h4>
+        <p>2027-01-03至05 · 华盛顿特区Westin DC Downtown，与ASSA同期举行（AFA欢迎酒会1月2日周六）。距开会<b>10天</b>。</p>
+      </div>
+      <div class="source-card">
+        <h4>WFA 年会 <span class="pill pill-partial">无变化</span></h4>
+        <p>第57届，2027-06-27至30，加州Indian Wells的Grand Hyatt Indian Wells Resort。征稿已于2026-11-18截止（太平洋时间午夜），结果预计2027年3月底公布。</p>
+      </div>
+      <div class="source-card">
+        <h4>EFA 年会 <span class="pill pill-partial">无变化</span></h4>
+        <p>第54届，2027-08-18至21，丹麦Aarhus大学（会议主席Allan Timmermann）。CFP已于11-25开放，投稿截止2027-02-01（太平洋时间午夜），决议2027-05-01前公布。</p>
+      </div>
+      <div class="source-card">
+        <h4>NBER Summer Institute <span class="pill pill-partial">无变化</span></h4>
+        <p>第50届确认2027-07-12至30举行，美国剑桥市，属邀请制，本轮未查到新信息。</p>
+      </div>
+      <div class="source-card">
+        <h4>SFS Cavalcade N.A. <span class="pill pill-partial">无变化</span></h4>
+        <p>2027届由Notre Dame Mendoza商学院主办，2027-05-18至21。投稿窗口已于12-10截止，评审截止1月20日，决定将于2月发出。会议主席Stefano Giglio（Yale），副主席Stavros Panageas（UCLA Anderson），协理主席Margarita Tsoutsoura（WashU）。</p>
+      </div>
+      <div class="source-card">
+        <h4>AEA / ASSA 年会 <span class="pill pill-partial">无变化</span></h4>
+        <p>2027-01-03至05 · 华盛顿特区Marriott Marquis DC为总部酒店，与AFA同期同地（另涉Walter E. Washington会展中心、Grand Hyatt DC），距开会<b>10天</b>。</p>
+      </div>
+      <div class="source-card" style="grid-column:1/-1;">
+        <h4>FMA 年会 <span class="pill pill-partial">无变化</span></h4>
+        <p>主年会定于2027-10-20至23，美国旧金山Marriott Marquis，CFP仍未公布。亚太会议（第16届，越南河内VinUniversity，2027-07-07至09，主席Bohui Zhang，截止2027-01-29，结果3月中公布）、欧洲会议（与KEDGE商学院合办，法国马赛，2027-07-21至23，主席Charles Hadlock，截止2027-02-15，结果4月公布）状态均无变化。</p>
+      </div>
+    </div>
+
+    <h3 class="discipline">期刊 / NBER Special Issue 征稿</h3>
+    <p class="lede" style="margin-top:0;">此前记录的三项NBER CFP本轮均确认维持关闭状态；本轮另做一次快速检索，未发现近1-2天内新发布的金融/经济学相关CFP。</p>
+    <ul class="newslist">
+      <li><span class="h-title">Tariffs and Economic Performance</span><span class="h-meta">已于 2026-12-21 23:59 ET 按期截止 · 会议2027-04-01剑桥市 · 组织者Amit Khandelwal、Stephen Redding · 结果预计2027年1月下旬</span></li>
+      <li><span class="h-title">The Economic Implications of GLP-1 Therapies</span><span class="h-meta">截止日期（12-16原定或12-21延期）均已过去 · 会议2027-03-04剑桥市</span></li>
+      <li><span class="h-title">PhD Student Workshop on Microeconomic Policies &amp; Economic Growth</span><span class="h-meta">已于 2026-12-16 23:59 EDT 截止 · 会议2027-03-31华盛顿特区</span></li>
+    </ul>
+
+    <h3 class="discipline">研究热度信号</h3>
+    <p class="note-inline" style="margin-top:0;"><b>arXiv q-fin</b>直接WebFetch核实，出现新批次：<b>12-24（周四）批次，15篇</b>，晚于此前报告记录的12-23批次（23篇）。代表性标题（12-24批次）：《Loss-Versus-Rebalancing for Proprietary AMMs》（Santiago Di Paolo、Agustín Muñoz González、Juan Pablo Pinasco）、《DeepCreditBench: A Benchmark for Corporate Credit Risk Assessment》（Xiangyu Li等）、《The Missing First Rung: Young Workers in AI-Exposed Occupations》（Leonardo Camacho Peláez）。<b>RePEc NEP-FMK</b>本轮WebFetch核实仍维持<b>NEP-FMK-2026-12-14</b>（编辑Kwang Soo Cheong，约翰霍普金斯大学），无更新一期发布。</p>
+  </section>
+
+  <!-- ================= OTHER SOURCES ================= -->
+  <section id="sources">
+    <div class="section-head">
+      <h2 class="section-title">其他可用信息源</h2>
+      <div class="section-note">真实近期条目 · 点击展开</div>
+    </div>
+    <p class="lede">本窗口（12-23至12-24）商学院知识站点（HBS、Wharton、Stanford GSB、Chicago Booth Review）均无新增；<b>arXiv q-fin出现12-24新批次</b>；RePEc NEP-FMK无新增；SSRN间接信号仍未完全解决。</p>
+
+    <details class="journal">
+      <summary><span class="j-name">SSRN Financial Economics Network</span><span class="j-right"><span class="pill pill-partial">间接信号，未完全解决</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body">
+        <p class="note-inline">papers.ssrn.com直接访问仍受限（403）。本轮WebSearch仅查到12月上中旬的个别金融/经济学论文（如CFS工作论文《Free Banking with Tokenized Money》12-03、NBER工作论文《How Much Can Families Afford to Pay for College?》12-08），未能确认SSRN Financial Economics Network在12-22至12-24窗口内的具体新增论文列表，暂不计入本板块。</p>
+        <a class="src" href="https://papers.ssrn.com/sol3/DisplayJournalBrowse.cfm?journal_id=203">SSRN Financial Economics Network ↗</a>
+      </div>
+    </details>
+
+    <details class="journal" open>
+      <summary><span class="j-name">arXiv q-fin</span><span class="j-right"><span class="pill pill-found">新批次（12-24，15篇）</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body">
+        <p class="note-inline">直接WebFetch确认，最新批次为<b>12-24（周四），15篇</b>，晚于此前报告记录的12-23批次（23篇）。代表性标题见"研究热度信号"板块。</p>
+        <a class="src" href="https://arxiv.org/list/q-fin/recent">arXiv q-fin recent ↗</a>
+      </div>
+    </details>
+
+    <details class="journal">
+      <summary><span class="j-name">RePEc / IDEAS <span class="abbr">NEP-FMK</span></span><span class="j-right"><span class="pill pill-partial">内容无新增（仍为12-14期）</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body">
+        <p class="note-inline">本轮WebFetch直接访问nep.repec.org/nep-fmk/，核实最新一期仍为<b>NEP-FMK-2026-12-14</b>（编辑Kwang Soo Cheong，约翰霍普金斯大学），无更新一期。</p>
+      </div>
+    </details>
+
+    <details class="journal">
+      <summary><span class="j-name">商学院知识站点</span><span class="j-right"><span class="pill pill-partial">均无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body">
+        <p class="note-inline"><b>HBS Working Knowledge</b>最新仍为12-21《AI Trends for 2027: Get Ready to Rethink and Rebuild》，本窗口无新增。<b>Wharton Knowledge</b>最新仍为12-21，本轮核查另见一篇12-18《Can AI Help Solve America's Doctor Shortage?》（早于基线，不构成新增）。<b>Stanford GSB Insights</b>最新仍为12-16（《8 Lessons Stanford GSB Faculty Learned in 2026》《Conflict, Cooperation, and the Economics of Getting Along》），本窗口无新增。<b>Chicago Booth Review</b>查到"Winter 2026-27"期号内容（如《Why Hasn't AI Broken the Job Market Yet?》），但未能确认具体12月发布日期，仍维持"11月之后无法确认新文章"的状态。</p>
+        <a class="src" href="https://www.library.hbs.edu/working-knowledge">HBS Working Knowledge ↗</a>
+        <a class="src" href="https://knowledge.wharton.upenn.edu/">Wharton Knowledge ↗</a>
+      </div>
+    </details>
+
+    <details class="journal">
+      <summary><span class="j-name">CFA Institute Enterprising Investor</span><span class="j-right"><span class="pill pill-partial">无新增</span><span class="chevron">▶</span></span></summary>
+      <div class="j-body">
+        <p class="note-inline">本轮WebSearch确认最新一篇仍为12-10《AI a Bubble? Five Investment Risks to Watch in 2027》，与此前报告记录一致，未查到窗口内新文章。</p>
+        <a class="src" href="https://rpc.cfainstitute.org/blogs/enterprising-investor">CFA Institute Enterprising Investor ↗</a>
+      </div>
+    </details>
+
+    <div class="sources-grid" style="margin-top:10px;">
+      <div class="source-card"><h4>Google Scholar / Semantic Scholar</h4><p>检索工具而非信息流，本报告未强行拉取"近期内容"，仅作为静态说明保留。</p></div>
+    </div>
+  </section>
+
+  <!-- ================= METHODOLOGY ================= -->
+  <section id="methodology">
+    <div class="section-head">
+      <h2 class="section-title">数据说明与局限</h2>
+    </div>
+    <div class="callout">
+      <h4>如何生成本报告</h4>
+      <ul>
+        <li>本报告覆盖2026-12-23至12-24（上一份报告生成于2026-12-23）。对29本监测期刊（金融F4 + UTD24其余20刊 + 经济学五大顶刊）逐一用Crossref核查最新5-8条created记录；继续对JF、RFS、QJE、M&amp;SOM使用期刊专属ISSN端点（<code>api.crossref.org/journals/&lt;ISSN&gt;/works</code>），其余用<code>filter=container-title</code>精确匹配，核查过程中遇到Crossref 429限流，已通过加入<code>mailto=</code>礼貌池参数及分批查询缓解。核查结果显示<b>本窗口内29本期刊中有4本出现新增，合计4篇</b>：Journal of Finance、Strategic Management Journal、Journal of Consumer Research、Management Science各1篇（created均为2026-12-23或12-24）。</li>
+        <li><b>基线订正</b>：本轮核查发现此前报告（12-23版）遗漏了两条created 2026-12-22的记录——JFQA的《Investigating Instruments with Meta-Regressions》（Pancost、Schaller）与QJE的两篇文章（Werning/Costinot《How Tariffs Affect Trade Deficits》；Bidner/Francois《Why Are We Conscious?》）。三者均早于本次12-23至12-24窗口，故不计入"窗口内新增"，但已在对应期刊条目中作为基线订正标注，供后续核查参照。</li>
+        <li><b>新增论文详情</b>均通过Crossref获取标题/作者/DOI/created时间戳后，Crossref本身对SMJ、JCR、Management Science论文均提供了结构化abstract字段，可直接用于撰写方法/数据/结论摘要；JF论文（0DTE Option Pricing）摘要未明确具体数据集，已如实标注"未能确认"而非编造；SMJ、JCR论文的作者机构信息来自Crossref metadata直接返回，均未经额外推测。</li>
+        <li>学者动态板块本次确认<b>Tyler Cowen</b>（12-23至12-24在Marginal Revolution连续发文4篇以上）、<b>Paul Krugman</b>（12-23罕见"破戒"发布关于芯片出口管制的评论）2人有窗口内新公开动态。本轮另订正<b>Jeremy Siegel</b>最新一期日期（官网标注12-21，而非此前报告的12-22）、查到<b>Justin Wolfers</b>更晚一期（12-21《Happy Gravy Day》）、发现<b>Ivo Welch</b>个人博客域名已变为停放页面（疑似域名过期，非内容更新）。<b>Raghuram Rajan</b>"AI寡头垄断"信号再次被聚合站重新索引2026年3月旧文，再次核实排除。</li>
+        <li>会议板块本轮未发现新的日期错误或新CFP，仅随当前日期（2026-12-24）更新倒计时天数（AFA/ASSA由11天降至10天），并补充了SFS Cavalcade副主席/协理主席信息及FMA亚太/欧洲会议的主席与截止日期细节。其他信息源方面，<b>arXiv q-fin</b>出现12-24新批次（15篇），晚于此前记录的12-23批次（23篇）；<b>RePEc/IDEAS NEP-FMK</b>内容本身无新增（维持12-14期）；<b>HBS Working Knowledge、Wharton Knowledge、Stanford GSB Insights、CFA Institute Enterprising Investor</b>本轮均无新增；<b>Chicago Booth Review</b>查到"Winter 2026-27"期号但无法确认具体12月发布日期，仍维持未解决状态；<b>SSRN</b>间接信号维持"未能完全确认"状态。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    生成时间 2026-12-24 · 覆盖窗口 2026-12-23至2026-12-24 · 数据来源见各条目链接 · 本报告为内容生成产物，推送由独立的定时任务完成
+  </footer>
+
+</div>
+</body>
+</html>
